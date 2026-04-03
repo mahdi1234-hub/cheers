@@ -1,0 +1,440 @@
+/* ========================================
+   SolarVista - Solar Panel Dashboard
+   Professional CSS with modern design
+   ======================================== */
+
+:root {
+    --bg-primary: #0f1117;
+    --bg-secondary: #1a1d2e;
+    --bg-card: #1e2235;
+    --bg-card-hover: #252940;
+    --border-color: #2a2f45;
+    --text-primary: #e8eaed;
+    --text-secondary: #9aa0b4;
+    --text-muted: #6b7185;
+    --accent-solar: #f59e0b;
+    --accent-energy: #10b981;
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --accent-red: #ef4444;
+    --accent-orange: #f97316;
+    --accent-cyan: #06b6d4;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.5);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --transition: all 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ========== Header ========== */
+.header {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.header-content {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-section h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.status-badge.online {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--accent-energy);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-energy);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.last-updated {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* ========== KPI Cards ========== */
+.kpi-section {
+    max-width: 1600px;
+    margin: 24px auto;
+    padding: 0 32px;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 22px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: var(--transition);
+}
+
+.kpi-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(245, 158, 11, 0.3);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kpi-icon.energy {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--accent-solar);
+}
+
+.kpi-icon.efficiency {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--accent-energy);
+}
+
+.kpi-icon.panels {
+    background: rgba(59, 130, 246, 0.12);
+    color: var(--accent-blue);
+}
+
+.kpi-icon.revenue {
+    background: rgba(139, 92, 246, 0.12);
+    color: var(--accent-purple);
+}
+
+.kpi-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.kpi-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.kpi-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+.kpi-change {
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.kpi-change.positive { color: var(--accent-energy); }
+.kpi-change.negative { color: var(--accent-red); }
+.kpi-change.neutral { color: var(--text-muted); }
+
+/* ========== Dashboard Grid ========== */
+.dashboard {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 32px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.chart-section {
+    min-width: 0;
+}
+
+.chart-section.full-width { flex: 0 0 100%; }
+.chart-section.half { flex: 0 0 calc(50% - 10px); }
+.chart-section.one-third { flex: 0 0 calc(33.333% - 14px); }
+.chart-section.two-thirds { flex: 0 0 calc(66.666% - 7px); }
+
+.chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.chart-card:hover {
+    border-color: rgba(255,255,255,0.08);
+    box-shadow: var(--shadow-md);
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.chart-header h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.chart-subtitle {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.chart-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ========== Buttons ========== */
+.btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.btn:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+    border-color: rgba(255,255,255,0.15);
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+}
+
+.btn-primary {
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--accent-blue);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.btn-primary:hover {
+    background: rgba(59, 130, 246, 0.25);
+}
+
+.btn-danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--accent-red);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.btn-danger:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+.btn-warning {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--accent-solar);
+    border-color: rgba(245, 158, 11, 0.25);
+}
+
+.btn-warning:hover {
+    background: rgba(245, 158, 11, 0.2);
+}
+
+.select-sm {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ========== Frappe Chart Overrides ========== */
+.chart-container {
+    font-family: 'Inter', sans-serif !important;
+}
+
+.chart-container .title {
+    display: none !important;
+}
+
+.chart-container .chart-legend {
+    padding-top: 12px !important;
+}
+
+.chart-container text {
+    fill: var(--text-muted) !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+.chart-container .axis line,
+.chart-container .chart-label line {
+    stroke: var(--border-color) !important;
+}
+
+.graph-svg-tip {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    color: var(--text-primary) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.graph-svg-tip .title {
+    display: block !important;
+    color: var(--text-secondary) !important;
+}
+
+.graph-svg-tip ul li {
+    color: var(--text-primary) !important;
+}
+
+.graph-svg-tip .svg-pointer {
+    fill: var(--bg-card) !important;
+}
+
+/* ========== Footer ========== */
+.footer {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 24px 32px;
+    text-align: center;
+}
+
+.footer-content p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.footer-content a {
+    color: var(--accent-solar);
+    text-decoration: none;
+}
+
+.footer-content a:hover {
+    text-decoration: underline;
+}
+
+.footer-meta {
+    margin-top: 6px;
+    font-size: 0.75rem !important;
+    color: var(--text-muted) !important;
+    opacity: 0.7;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1200px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .chart-section.half,
+    .chart-section.one-third,
+    .chart-section.two-thirds {
+        flex: 0 0 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .header { padding: 14px 16px; }
+    .header-content { flex-direction: column; gap: 12px; align-items: flex-start; }
+    .kpi-grid { grid-template-columns: 1fr; }
+    .kpi-section { padding: 0 16px; }
+    .dashboard { padding: 0 16px 32px; }
+    .chart-card { padding: 16px; }
+    .chart-header { flex-direction: column; }
+}
